@@ -1,5 +1,5 @@
 from svgwrite import Drawing
-from svgwrite.shapes import Rect, Circle
+from drawLib import drawSquare, drawCircle, saveSvg
 
 def showOptions() -> None:
     print("Options:")
@@ -7,35 +7,6 @@ def showOptions() -> None:
     print("2 - Draw circle")
     print("3 - Save svg")
     print("0 - Exit")
-    return None
-
-def drawSquare(PDwg: Drawing) -> None:
-    print("Insert square")
-    x = int(input("- Left edge position: "))
-    y = int(input("- Top edge position: "))
-    length = int(input("- Side length: "))
-    fill = input("- Fill color: ")
-    stroke = input("- Stroke color: ")
-    PDwg.add(Rect(insert=(x, y), size=(length, length), fill=fill, stroke=stroke))
-    return None
-
-def drawCircle(PDwg: Drawing) -> None:
-    print("Insert circle")
-    x = int(input("- Center X coord: "))
-    y = int(input("- Center Y coord: "))
-    radius = int(input("- Radius: "))
-    fill = input("- Fill color: ")
-    stroke = input("- Stroke color: ")
-    PDwg.add(Circle(center=(x, y), r=radius, fill=fill, stroke=stroke))
-    return None
-
-def saveSvg(PDwg: Drawing) -> None:
-    filename = input("Insert filename: ")
-    print(f'Saving file to "{filename}"')
-    choice = input("Proceed (y/n)?: ")
-    if choice.lower() == "y":
-        PDwg.saveas(filename, pretty=True, indent=2)
-        print("Vector saved successfully!")
     return None
 
 def main() -> None:
